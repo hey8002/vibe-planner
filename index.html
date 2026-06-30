@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Summer Study Planner</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <main class="app">
+    <header class="hero">
+      <div class="hero-text">
+        <p class="eyebrow">🌴 Summer Study Planner</p>
+        <h1>나만의 여름 학습 플래너</h1>
+        <p>포모도로 타이머, 학습 노트, 코드 노트, 마크다운 메모, 이미지 갤러리를 한 곳에서 관리하세요.</p>
+      </div>
+      <div class="hero-card">
+        <span>오늘</span>
+        <strong id="todayText">-</strong>
+        <small>🏖️ 집중하기 좋은 날</small>
+      </div>
+    </header>
+
+    <section class="summary-grid">
+      <article class="summary-card"><span>완료 세션</span><strong id="summarySessions">0</strong></article>
+      <article class="summary-card"><span>오늘 학습</span><strong id="summaryStudyTime">0분</strong></article>
+      <article class="summary-card"><span>저장 노트</span><strong id="summaryNotes">0</strong></article>
+      <article class="summary-card"><span>갤러리</span><strong id="summaryImages">0장</strong></article>
+    </section>
+
+    <section class="dashboard">
+      <section class="card timer-card">
+        <div class="section-head">
+          <div>
+            <h2>🌴 포모도로 타이머</h2>
+            <p>집중 시간과 휴식 시간을 번갈아 사용합니다.</p>
+          </div>
+          <span id="timerModeBadge" class="badge">집중</span>
+        </div>
+
+        <div id="timerDisplay" class="timer-display">25:00</div>
+
+        <div class="timer-settings">
+          <label>집중<input id="focusMinutes" type="number" min="1" max="180" value="25" />분</label>
+          <label>짧은 휴식<input id="shortBreakMinutes" type="number" min="1" max="60" value="5" />분</label>
+          <label>긴 휴식<input id="longBreakMinutes" type="number" min="1" max="90" value="15" />분</label>
+        </div>
+
+        <div class="actions">
+          <button id="startPauseBtn" class="primary" type="button">시작</button>
+          <button id="resetTimerBtn" type="button">초기화</button>
+          <button id="skipTimerBtn" type="button">다음 모드</button>
+        </div>
+
+        <div class="timer-info">
+          <div><span>현재 사이클</span><strong id="cycleText">1 / 4</strong></div>
+          <div><span>오늘 완료 세션</span><strong id="sessionCount">0</strong></div>
+        </div>
+      </section>
+
+      <section class="card quick-memo-card">
+        <div class="section-head">
+          <div>
+            <h2>🧮 빠른 메모</h2>
+            <p>수학 공식, 질문, 오늘의 할 일을 빠르게 남깁니다.</p>
+          </div>
+        </div>
+        <textarea id="quickMemo" placeholder="예: 오늘 복습할 공식, 질문, 문제 풀이 팁을 적어보세요."></textarea>
+        <div class="actions">
+          <button id="saveQuickMemoBtn" class="primary" type="button">메모 저장</button>
+          <button id="clearQuickMemoBtn" type="button">비우기</button>
+        </div>
+        <p id="quickMemoMessage" class="message"></p>
+      </section>
+    </section>
+
+    <section class="card notes-card">
+      <div class="section-head">
+        <div>
+          <h2>📘 학습 노트 및 메모</h2>
+          <p>일반 메모, 코드 작성, 마크다운 작성 모드를 분리해서 저장합니다.</p>
+        </div>
+        <button id="newNoteBtn" class="primary" type="button">새 노트</button>
+      </div>
+
+      <div class="tabs">
+        <button class="tab active" data-note-type="memo" type="button">일반 메모</button>
+        <button class="tab" data-note-type="code" type="button">코드 노트</button>
+        <button class="tab" data-note-type="markdown" type="button">마크다운 노트</button>
+      </div>
+
+      <div class="notes-layout">
+        <aside class="notes-sidebar">
+          <input id="noteSearchInput" class="search-input" type="text" placeholder="노트 검색" />
+          <ul id="noteList" class="note-list"></ul>
+        </aside>
+
+        <section class="note-editor">
+          <div class="form-grid">
+            <label>날짜<input id="noteDateInput" type="date" /></label>
+            <label>과목<input id="noteSubjectInput" type="text" placeholder="예: 수학, 영어, JavaScript" /></label>
+            <label class="wide">제목<input id="noteTitleInput" type="text" placeholder="노트 제목" /></label>
+          </div>
+
+          <section id="memoPanel" class="editor-panel active">
+            <label class="textarea-label">일반 메모<textarea id="memoContentInput" placeholder="학습 내용, 개념, 문제 풀이 과정을 작성하세요."></textarea></label>
+          </section>
+
+          <section id="codePanel" class="editor-panel">
+            <div class="form-grid compact">
+              <label>언어
+                <select id="codeLanguageInput">
+                  <option value="HTML">HTML</option><option value="CSS">CSS</option><option value="JavaScript">JavaScript</option><option value="Python">Python</option><option value="Java">Java</option><option value="C">C</option><option value="기타">기타</option>
+                </select>
+              </label>
+            </div>
+            <label class="textarea-label">코드 작성<textarea id="codeContentInput" class="code-textarea" spellcheck="false" placeholder="코드를 작성하세요."></textarea></label>
+            <div class="preview-box">
+              <div class="preview-head"><strong>코드 미리보기</strong><button id="copyCodeBtn" type="button">코드 복사</button></div>
+              <pre><code id="codePreview"></code></pre>
+            </div>
+          </section>
+
+          <section id="markdownPanel" class="editor-panel">
+            <label class="textarea-label">마크다운 작성<textarea id="markdownContentInput" placeholder="# 제목&#10;## 소제목&#10;**중요 내용**&#10;- 목록"></textarea></label>
+            <div class="preview-box">
+              <div class="preview-head"><strong>마크다운 미리보기</strong></div>
+              <div id="markdownPreview" class="markdown-preview"></div>
+            </div>
+          </section>
+
+          <div class="actions">
+            <button id="saveNoteBtn" class="primary" type="button">노트 저장</button>
+            <button id="deleteNoteBtn" class="danger" type="button">노트 삭제</button>
+          </div>
+          <p id="noteMessage" class="message"></p>
+        </section>
+      </div>
+    </section>
+
+    <section class="card gallery-card">
+      <div class="section-head">
+        <div>
+          <h2>🏖️ 이미지 첨부 갤러리</h2>
+          <p>필기 사진, 문제 풀이 이미지, 참고 자료를 저장합니다.</p>
+        </div>
+      </div>
+
+      <div class="gallery-uploader">
+        <label>이미지 제목<input id="imageTitleInput" type="text" placeholder="예: 미적분 공식 정리" /></label>
+        <label>이미지 설명<input id="imageDescInput" type="text" placeholder="이미지에 대한 간단한 설명" /></label>
+        <label class="file-label" for="imageInput">이미지 선택</label>
+        <input id="imageInput" class="file-input" type="file" accept="image/*" />
+        <button id="addImageBtn" class="primary" type="button">갤러리에 추가</button>
+      </div>
+
+      <div id="galleryGrid" class="gallery-grid"></div>
+      <p id="galleryMessage" class="message"></p>
+    </section>
+  </main>
+
+  <dialog id="imageDialog" class="image-dialog">
+    <button id="closeDialogBtn" class="dialog-close" type="button">닫기</button>
+    <img id="dialogImage" alt="확대 이미지" />
+    <h3 id="dialogTitle"></h3>
+    <p id="dialogDesc"></p>
+  </dialog>
+
+  <script src="script.js"></script>
+</body>
+</html>
